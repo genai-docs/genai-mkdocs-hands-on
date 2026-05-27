@@ -1,4 +1,4 @@
-# はじめに by fukuda
+# はじめに
 
 「生成AI時代のドキュメント基盤」ハンズオンの資料です。
 
@@ -67,9 +67,4 @@ public void Hello() => Console.WriteLine("Hi");
     Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod nulla.
     Curabitur feugiat, tortor non consequat finibus, justo purus auctor massa, 
     nec semper lorem quam in massa.
-
-!!! 注意danger
-
-    Lorem ipsum dolor sit amet, consectetur adipiscing elit. Nulla et euismod nulla.
-    Curabitur feugiat, tortor non consequat finibus, justo purus auctor massa, 
-    nec semper lorem quam in massa.
+    
