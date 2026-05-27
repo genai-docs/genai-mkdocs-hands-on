@@ -16,6 +16,10 @@ markdown_extensions:
   - attr_list
   - toc:
       permalink: true
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
+
 
 watch:
   - docs
@@ -25,3 +29,4 @@ plugins:
   - awesome-pages
   - table-reader:
       enabled: true
+  - search
