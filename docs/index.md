@@ -55,6 +55,21 @@ public void Hello() => Console.WriteLine("Hi");
 > 引用文です
 >> ネストした引用
 
+## Mermaid
+
+```mermaid
+graph TD
+    A[ブランチ作成] --> B[コード変更・コミット]
+    B --> C[Pull Request作成]
+    C --> D[レビュー依頼]
+    D --> E{レビュー結果}
+    E -->|修正依頼| F[コード修正・追加コミット]
+    F --> D
+    E -->|承認| G[マージ]
+    G --> H[ブランチ削除]
+    H --> I[完了]
+```
+
 ## Admonition
 
 !!! note
