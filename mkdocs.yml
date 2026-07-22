@@ -25,3 +25,6 @@ plugins:
   - awesome-pages
   - table-reader:
       enabled: true
+
+plugins:
+  - search
