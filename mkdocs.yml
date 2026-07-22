@@ -13,6 +13,9 @@ extra_css:
   - stylesheets/site.css
 
 markdown_extensions:
+  - admonition
+  - pymdownx.details
+  - pymdownx.superfences
   - attr_list
   - toc:
       permalink: true
@@ -22,6 +25,6 @@ watch:
   - mkdocs.yml
 
 plugins:
-  - awesome-pages
+  - search
   - table-reader:
       enabled: true
