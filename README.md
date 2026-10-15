@@ -1,5 +1,58 @@
 # genai-mkdocs-hands-on
 
+## 開発環境の準備
+
+ランタイムとタスクはmiseで管理する。Node.js、Python、pnpm、uvのバージョンとタスク定義の正本は[mise.toml](mise.toml)である。
+JavaScriptの依存パッケージはpnpm、Pythonの依存パッケージはuvで管理する。
+
+miseが未導入の場合は、[公式インストール手順](https://mise.jdx.dev/installing-mise.html)にしたがって導入する。
+
+WindowsではPowerShellで実行する。
+
+```powershell
+winget install jdx.mise
+```
+
+Linuxでは公式インストールスクリプトを実行する。
+
+```bash
+curl -fsSL https://mise.run | sh
+```
+
+導入後は[公式のシェル設定](https://mise.jdx.dev/cli/activate.html)にしたがってmiseを有効にし、ターミナルを開き直す。
+リポジトリーのルートで設定を信頼し、必要なツールと依存パッケージを導入する。
+
+```bash
+mise trust
+mise install
+mise run setup
+```
+
+PDFや画像の生成に必要なブラウザーは、使用する環境で追加導入する。
+
+```bash
+mise run setup:browser
+```
+
+Debian/Ubuntuでは、PDF生成とブラウザーに必要なOSパッケージを別途導入する。
+
+```bash
+bash scripts/setup-system.sh
+```
+
+主なタスクは以下のとおりである。タスクの全一覧は`mise tasks`で確認できる。
+
+| コマンド | 用途 |
+| --- | --- |
+| `mise run setup` | 依存パッケージの導入とエージェント設定の生成 |
+| `mise run setup:browser` | Playwright用Chromiumの導入 |
+| `mise run mkdocs` | MkDocsのプレビュー |
+| `mise run mkdocs:build` | PDFと画像を含むサイトのビルド |
+| `mise run marp` | Marpのプレビュー |
+| `mise run marp:build` | スライドのPDF生成 |
+| `mise run lint:text` | 文章の校正 |
+| `mise run lint:text:fix` | 校正エラーの自動修正 |
+
 ## ハンズオン手順
 
 1. [VS Code (code-server) の初期化](manuals/01.vscode.md)

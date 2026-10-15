@@ -19,6 +19,8 @@ permissions:
 jobs:
   textlint:
     runs-on: ubuntu-latest
+    env:
+      MISE_ENABLE_TOOLS: node,pnpm
     concurrency:
       group: lint-${{ github.event_name == 'pull_request' && format('pr-{0}', github.event.pull_request.number) || github.ref_name }}
       cancel-in-progress: true
@@ -27,19 +29,29 @@ jobs:
       - name: Checkout
         uses: actions/checkout@v4
 
-      - name: pnpm をセットアップ
-        uses: pnpm/action-setup@v4
-
-      - name: Node.js をセットアップ
-        uses: actions/setup-node@v4
+      - name: mise をセットアップ
+        uses: jdx/mise-action@v5
         with:
-          node-version: '20'
-          cache: pnpm
+          version: '2026.9.18'
+          install_args: node pnpm
+
+      - name: pnpm パッケージのキャッシュ先を取得
+        id: package-cache
+        shell: bash
+        run: echo "pnpm=$(mise exec -- pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+
+      - name: pnpm パッケージをキャッシュ
+        uses: actions/cache@v4
+        with:
+          path: ${{ steps.package-cache.outputs.pnpm }}
+          key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('mise.toml', 'pnpm-lock.yaml') }}
+          restore-keys: |
+            ${{ runner.os }}-${{ runner.arch }}-pnpm-
 
       - name: 依存パッケージを導入
         shell: bash
-        run: pnpm install --frozen-lockfile --ignore-scripts
+        run: mise run deps:node --ignore-scripts
 
       - name: textlint を実行
         shell: bash
-        run: pnpm run lint:text
+        run: mise run lint:text

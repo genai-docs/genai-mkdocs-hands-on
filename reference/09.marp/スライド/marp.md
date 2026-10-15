@@ -141,7 +141,7 @@ Marp for VS Code拡張を使用すると、エディター内でプレビュー�
 MkDocsサイト全体をPDF化する場合は、to-pdfプラグインを使用する。
 
 ```bash
-MKDOCS_PDF=1 uv run mkdocs build
+mise run mkdocs:build
 ```
 
 ---
@@ -151,11 +151,12 @@ MKDOCS_PDF=1 uv run mkdocs build
 Marp CLIを使用してスライド単体をPDF化できる。
 
 ```bash
-# Marp CLIのインストール
-npm install -g @marp-team/marp-cli
+# ツールと依存パッケージの導入（Marp CLIを含む）
+mise install
+mise run setup
 
 # PDFに変換
-marp slides.md --pdf
+mise exec -- pnpm exec marp slides.md --pdf
 ```
 
 ---
@@ -163,7 +164,7 @@ marp slides.md --pdf
 ### HTMLに変換
 
 ```bash
-marp slides.md --html
+mise exec -- pnpm exec marp slides.md --html
 ```
 
 ---

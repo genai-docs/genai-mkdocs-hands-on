@@ -1,0 +1,62 @@
+[tools]
+node = "24.22.0"
+python = "3.14.8"
+pnpm = "10.27.0"
+uv = "0.13.1"
+
+[env]
+# Python の導入は mise、仮想環境と依存パッケージの管理は uv が担当する。
+UV_PYTHON_PREFERENCE = "only-system"
+UV_PYTHON_DOWNLOADS = "never"
+
+[tasks.setup]
+description = "依存パッケージの同期とエージェント設定の生成"
+run = [
+    { task = "deps:node" },
+    { task = "deps:python" },
+    { task = "rulesync" },
+]
+
+[tasks."deps:node"]
+description = "Node.js の依存パッケージを同期"
+run = "pnpm install --frozen-lockfile"
+
+[tasks."deps:python"]
+description = "Python の依存パッケージを同期"
+env = { UV_PYTHON = "{{ tools.python.version }}" }
+run = "uv sync --locked"
+
+[tasks.rulesync]
+description = "エージェント設定を生成"
+run = "pnpm exec rulesync generate"
+
+[tasks."setup:browser"]
+description = "図・PDF 生成用の Playwright Chromium を導入"
+env = { UV_PYTHON = "{{ tools.python.version }}" }
+run = "uv run --locked playwright install chromium"
+
+[tasks.mkdocs]
+description = "MkDocs をプレビュー"
+env = { UV_PYTHON = "{{ tools.python.version }}" }
+run = "uv run --locked mkdocs serve --livereload"
+
+[tasks."mkdocs:build"]
+description = "図・PDF を含む MkDocs サイトを生成"
+env = { UV_PYTHON = "{{ tools.python.version }}", RENDER_SVG = "1", RENDER_PNG = "1", ENABLE_PDF = "1" }
+run = "uv run --locked mkdocs build --site-dir site"
+
+[tasks.marp]
+description = "Marp スライドをプレビュー"
+run = 'pnpm exec marp -s "docs/スライド"'
+
+[tasks."marp:build"]
+description = "Marp スライドの PDF を生成"
+run = 'pnpm exec marp --input-dir "docs/スライド" --output "docs/スライド" --pdf --allow-local-files'
+
+[tasks."lint:text"]
+description = "文書を校正"
+run = 'pnpm exec textlint README.md "docs/**/*.md"'
+
+[tasks."lint:text:fix"]
+description = "文書の校正エラーを自動修正"
+run = 'pnpm exec textlint --fix README.md "docs/**/*.md"'

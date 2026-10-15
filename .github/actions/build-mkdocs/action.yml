@@ -1,27 +1,36 @@
 name: Build MkDocs site
-description: pnpm + uv で依存関係を導入し、PDF を含む MkDocs サイトを `site/` に出力する。
+description: mise で依存関係を導入し、PDF を含む MkDocs サイトを site/ に出力する。
 
 runs:
   using: composite
   steps:
-    - name: pnpm をセットアップ
-      uses: pnpm/action-setup@v4
-
-    - name: Node.js をセットアップ
-      uses: actions/setup-node@v4
+    - name: mise をセットアップ
+      uses: jdx/mise-action@v5
       with:
-        node-version: '20'
-        cache: pnpm
+        version: '2026.9.18'
 
-    - name: uv をセットアップ
-      uses: astral-sh/setup-uv@v5
-      with:
-        enable-cache: true
+    - name: 依存パッケージのキャッシュ先を取得
+      id: package-cache
+      shell: bash
+      run: |
+        echo "pnpm=$(mise exec -- pnpm store path --silent)" >> "$GITHUB_OUTPUT"
+        echo "uv=$(mise exec -- uv cache dir)" >> "$GITHUB_OUTPUT"
 
-    - name: Python をセットアップ
-      uses: actions/setup-python@v5
+    - name: pnpm パッケージをキャッシュ
+      uses: actions/cache@v4
       with:
-        python-version: '3.11'
+        path: ${{ steps.package-cache.outputs.pnpm }}
+        key: ${{ runner.os }}-${{ runner.arch }}-pnpm-${{ hashFiles('mise.toml', 'pnpm-lock.yaml') }}
+        restore-keys: |
+          ${{ runner.os }}-${{ runner.arch }}-pnpm-
+
+    - name: uv パッケージをキャッシュ
+      uses: actions/cache@v4
+      with:
+        path: ${{ steps.package-cache.outputs.uv }}
+        key: ${{ runner.os }}-${{ runner.arch }}-uv-${{ hashFiles('mise.toml', 'uv.lock') }}
+        restore-keys: |
+          ${{ runner.os }}-${{ runner.arch }}-uv-
 
     - name: WeasyPrint 用のシステムライブラリーを導入
       shell: bash
@@ -32,16 +41,12 @@ runs:
 
     - name: 依存パッケージを導入
       shell: bash
-      run: pnpm install --frozen-lockfile
+      run: mise run setup
 
     - name: Playwright Chromium を導入
       shell: bash
-      run: uv run playwright install --with-deps chromium
+      run: mise run setup:browser --with-deps
 
     - name: MkDocs サイトをビルド
       shell: bash
-      env:
-        RENDER_SVG: '1'
-        RENDER_PNG: '1'
-        ENABLE_PDF: '1'
-      run: uv run mkdocs build --site-dir site
+      run: mise run mkdocs:build

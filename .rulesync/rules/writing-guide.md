@@ -12,8 +12,8 @@ globs: ["docs/**/*.md"]
 ## Core Mandates
 
 - 文書更新後は必ず校正とビルドを実行すること
-- 校正： pnpm lint:text（自動修正はpnpm lint:text:fix）
-- ビルド： pnpm mkdocs:build
+- 校正： mise run lint:text（自動修正はmise run lint:text:fix）
+- ビルド： mise run mkdocs:build
 
 ## 文体
 
@@ -75,8 +75,8 @@ globs: ["docs/**/*.md"]
 
 ```bash
 # Run textlint on docs
-pnpm lint:text
+mise run lint:text
 
 # Auto-fix textlint issues
-pnpm lint:text:fix
+mise run lint:text:fix
 ```

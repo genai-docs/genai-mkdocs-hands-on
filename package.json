@@ -4,17 +4,7 @@
   "private": true,
   "packageManager": "pnpm@10.27.0",
   "description": "生成AI時代のドキュメント基盤",
-  "scripts": {
-    "postinstall": "uv sync && pnpm exec rulesync generate",
-    "marp": "marp -s docs/スライド",
-    "marp:build": "marp --input-dir docs/スライド --output docs/スライド --pdf --allow-local-files",
-    "mkdocs": "uv run mkdocs serve --livereload",
-    "mkdocs:build": "RENDER_SVG=1 RENDER_PNG=1 ENABLE_PDF=1 uv run mkdocs build",
-    "lint:text": "textlint README.md \"docs/**/*.md\"",
-    "lint:text:fix": "textlint --fix README.md \"docs/**/*.md\""
-  },
   "devDependencies": {
-    "@antfu/ni": "^30.1.0",
     "@github/copilot": "^1.0.39",
     "@marp-team/marp-cli": "^4.3.1",
     "@mermaid-js/mermaid-cli": "^11.12.0",
